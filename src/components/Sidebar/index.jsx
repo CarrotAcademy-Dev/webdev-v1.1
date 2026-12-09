@@ -42,6 +42,7 @@ function Sidebar({ userRole }) {
     if (path.startsWith('/hrga')) return 'hrga';
     if (path.startsWith('/marcom')) return 'marcom';
     if (path.startsWith('/socmed-freelance')) return 'socmed-freelance';
+    if (path.startsWith('/mentor')) return 'mentor';
     if (path.startsWith('/admin')) return 'admin';
     if (path.startsWith('/profile') || path.startsWith('/payslip') || path.startsWith('/settings')) return 'profile';
     if (path === '/home' || path.startsWith('/attendance') || path.startsWith('/leave-request') || path.startsWith('/home/kpi')) return 'home';
@@ -301,6 +302,22 @@ function Sidebar({ userRole }) {
             name: 'Freelance',
             items: [
               { label: "Socmed Freelance", path: "/socmed-freelance" },
+            ]
+          }
+        ]
+      };
+    }
+
+    // Add Mentor menu (for Mentor or admin)
+    if (currentUser?.jabatan === JABATAN.MENTOR || isAdmin) {
+      menus.mentor = {
+        title: 'Mentor Tasks',
+        icon: <PiSuitcaseBold />,
+        categories: [
+          {
+            name: 'Schedule',
+            items: [
+              { label: "Schedule Mentor", path: "/mentor/schedule" },
             ]
           }
         ]

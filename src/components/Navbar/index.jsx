@@ -45,6 +45,9 @@ function Navbar() {
     // Show Socmed Freelance menu if user is Ayustia or Admin
     const isAyustia = (currentUser?.nama || '').toLowerCase().trim() === 'ayustia putri handayani';
     const showSocmedFreelanceMenu = isAyustia || isAdmin;
+    // Show Mentor menu if user is Mentor or Admin
+    const isMentor = currentUser?.jabatan === JABATAN.MENTOR;
+    const showMentorMenu = isMentor || isAdmin;
 
     // Update session time every minute
     useEffect(() => {
@@ -349,6 +352,21 @@ function Navbar() {
       });
     }
 
+    // Add Mentor menu for Mentor or Admin
+    if (showMentorMenu) {
+      baseMenu.splice(baseMenu.length - 2, 0, {
+        mainIcon: <PiSuitcaseBold />,
+        items: [
+          {
+            category: "Mentor",
+            items: [
+              { label: "Schedule Mentor", path: "/mentor/schedule" },
+            ]
+          }
+        ],
+      });
+    }
+
     // Add Admin menu only for admin/super_admin
     if (isAdmin) {
       baseMenu.splice((showCSOMenu ? 1 : 0) + (showESOMenu ? 1 : 0) + (showFinanceMenu ? 1 : 0) + 1, 0, {
@@ -365,7 +383,7 @@ function Navbar() {
     }
 
     return baseMenu;
-  }, [logout, isAdmin, showCSOMenu, showESOMenu, showFinanceMenu, showHRGAMenu, showMarcomMenu, showSocmedFreelanceMenu]);
+  }, [logout, isAdmin, showCSOMenu, showESOMenu, showFinanceMenu, showHRGAMenu, showMarcomMenu, showSocmedFreelanceMenu, showMentorMenu]);
 
     return (
       <StyledNavbar>
