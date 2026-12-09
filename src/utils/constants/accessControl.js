@@ -13,7 +13,8 @@ export const JABATAN = {
     IT: 'IT Developer',
     MARCOM: 'Marketing Communications Specialist',
     MARCOM_ALT: 'Marketing Communications Spesialist',
-    MENTOR: 'Illustation Drawing Teacher',
+    MENTOR: 'Illustration Drawing Teacher',
+    MENTOR_ALT: 'Illustation Drawing Teacher',
     INTERN: 'Intern',
     OPERATION: 'Operation Director',
     EDU: 'Education Director',
@@ -96,7 +97,7 @@ export const ACCESS_GROUPS = {
     },
     // Mentor access group
     MENTOR_OR_ADMIN: {
-        allowedJabatan: [JABATAN.MENTOR],
+        allowedJabatan: [JABATAN.MENTOR, JABATAN.MENTOR_ALT, 'Mentor'],
         allowedRoles: [ROLES.ADMIN, ROLES.SUPER_ADMIN],
         requireAny: true
     }

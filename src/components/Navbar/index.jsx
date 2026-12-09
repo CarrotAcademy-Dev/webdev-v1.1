@@ -46,7 +46,11 @@ function Navbar() {
     const isAyustia = (currentUser?.nama || '').toLowerCase().trim() === 'ayustia putri handayani';
     const showSocmedFreelanceMenu = isAyustia || isAdmin;
     // Show Mentor menu if user is Mentor or Admin
-    const isMentor = currentUser?.jabatan === JABATAN.MENTOR;
+    const isMentor =
+      currentUser?.jabatan === JABATAN.MENTOR ||
+      currentUser?.jabatan === JABATAN.MENTOR_ALT ||
+      userJabatanLower.includes('drawing teacher') ||
+      userJabatanLower === 'mentor';
     const showMentorMenu = isMentor || isAdmin;
 
     // Update session time every minute

@@ -310,7 +310,13 @@ function Sidebar({ userRole }) {
     }
 
     // Add Mentor menu (for Mentor or admin)
-    if (currentUser?.jabatan === JABATAN.MENTOR || isAdmin) {
+    const userJabatanLower = (currentUser?.jabatan || '').toLowerCase().trim();
+    const isMentor =
+      currentUser?.jabatan === JABATAN.MENTOR ||
+      currentUser?.jabatan === JABATAN.MENTOR_ALT ||
+      userJabatanLower.includes('drawing teacher') ||
+      userJabatanLower === 'mentor';
+    if (isMentor || isAdmin) {
       menus.mentor = {
         title: 'Mentor Tasks',
         icon: <PiSuitcaseBold />,
