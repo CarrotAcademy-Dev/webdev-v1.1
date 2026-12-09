@@ -365,6 +365,7 @@ function Navbar() {
             category: "Mentor",
             items: [
               { label: "Schedule Mentor", path: "/mentor/schedule" },
+              { label: "Student Report", path: "/mentor/student-report" },
             ]
           }
         ],

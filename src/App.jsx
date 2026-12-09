@@ -147,6 +147,7 @@ const MarcomTrackTicketFromMePage = lazy(() => import('./pages/Staff/Marcom/Bers
 const SocmedFreelancePage = lazy(() => import('./pages/Staff/SocmedFreelance'));
 // Mentor
 const ScheduleMentorPage = lazy(() => import('./pages/Staff/Mentor/ScheduleMentorPage'));
+const MentorStudentReportPage = lazy(() => import('./pages/Staff/Mentor/StudentReportPage'));
 
 function App() {
   const { colorMode } = useColorMode();
@@ -1124,6 +1125,13 @@ function App() {
               <ProtectedRoute {...ACCESS_GROUPS.MENTOR_OR_ADMIN}>
                 <Layout>
                   <ScheduleMentorPage />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/mentor/student-report" element={
+              <ProtectedRoute {...ACCESS_GROUPS.MENTOR_OR_ADMIN}>
+                <Layout>
+                  <MentorStudentReportPage />
                 </Layout>
               </ProtectedRoute>
             } />

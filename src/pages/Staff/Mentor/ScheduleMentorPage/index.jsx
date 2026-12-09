@@ -136,7 +136,9 @@ function ScheduleMentorPage() {
     queryKey: ['mentor', 'schedule', selectedDate],
     queryFn: () => getMentorSchedule(selectedDate),
     enabled: Boolean(selectedDate),
-    staleTime: 3 * 60 * 1000
+    staleTime: 3 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+    refetchOnWindowFocus: true
   });
 
   const handleRefresh = async () => {

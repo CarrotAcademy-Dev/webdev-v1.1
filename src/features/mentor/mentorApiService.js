@@ -54,3 +54,41 @@ export const getMentorSchedule = async (date) => {
     throw error;
   }
 };
+
+/**
+ * Get today's Student Report rows for a specific mentor codeName
+ * Endpoint: GET ?action=get-student-report-schedule&mentor=CODE
+ * @param {string} mentorCode - e.g. "PA", "NV"
+ * @returns {Promise<{ date: string, mentor: string, available_mentors: string[], items: Array }>}
+ */
+export const getStudentReportSchedule = async (mentorCode) => {
+  try {
+    logger.debug('[Mentor API] Fetching Student Report schedule', { mentorCode });
+    if (!API_CONFIG.endpoints.mentor) {
+      return {
+        date: '',
+        mentor: mentorCode || '',
+        available_mentors: [],
+        items: [],
+        unconfigured: true
+      };
+    }
+
+    const response = await mentorService.get(
+      'mentor',
+      'get-student-report-schedule',
+      mentorCode ? { mentor: mentorCode } : {},
+      { injectUser: false }
+    );
+
+    return response || {
+      date: '',
+      mentor: mentorCode || '',
+      available_mentors: [],
+      items: []
+    };
+  } catch (error) {
+    logError(error, { context: 'getStudentReportSchedule', service: 'Mentor', mentorCode });
+    throw error;
+  }
+};
