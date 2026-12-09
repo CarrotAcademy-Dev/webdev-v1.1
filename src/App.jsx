@@ -145,6 +145,8 @@ const MarcomDashboardDailyPage = lazy(() => import('./pages/Staff/Marcom/Bersama
 const MarcomTrackTicketFromMePage = lazy(() => import('./pages/Staff/Marcom/Bersama/TrackTicketFromMePage'));
 // Socmed Freelance
 const SocmedFreelancePage = lazy(() => import('./pages/Staff/SocmedFreelance'));
+// Mentor
+const ScheduleMentorPage = lazy(() => import('./pages/Staff/Mentor/ScheduleMentorPage'));
 
 function App() {
   const { colorMode } = useColorMode();
@@ -1113,6 +1115,15 @@ function App() {
               <ProtectedRoute {...ACCESS_GROUPS.SOCMED_FREELANCE_OR_ADMIN}>
                 <Layout>
                   <SocmedFreelancePage />
+                </Layout>
+              </ProtectedRoute>
+            } />
+
+            {/* Mentor Routes */}
+            <Route path="/mentor/schedule" element={
+              <ProtectedRoute {...ACCESS_GROUPS.MENTOR_OR_ADMIN}>
+                <Layout>
+                  <ScheduleMentorPage />
                 </Layout>
               </ProtectedRoute>
             } />

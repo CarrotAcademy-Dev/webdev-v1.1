@@ -314,6 +314,25 @@ export const NAVIGATION_CONFIG = {
           ]
         }
       ]
+    },
+
+    /**
+     * Mentor Division
+     */
+    mentor: {
+      id: 'mentor',
+      title: 'Mentor Tasks',
+      icon: <PiSuitcaseBold />,
+      access: ACCESS_GROUPS.MENTOR_OR_ADMIN,
+      basePath: '/mentor',
+      categories: [
+        {
+          name: 'Schedule',
+          items: [
+            { label: 'Schedule Mentor', path: '/mentor/schedule' },
+          ]
+        }
+      ]
     }
   },
 
@@ -383,6 +402,7 @@ export const getActiveSection = (pathname) => {
   if (pathname.startsWith('/finance')) return 'finance';
   if (pathname.startsWith('/marcom')) return 'marcom';
   if (pathname.startsWith('/socmed-freelance')) return 'socmed-freelance';
+  if (pathname.startsWith('/mentor')) return 'mentor';
   if (pathname.startsWith('/admin')) return 'admin';
   if (pathname.startsWith('/profile') || pathname.startsWith('/payslip') || pathname.startsWith('/settings')) return 'profile';
   if (pathname === '/home' || pathname.startsWith('/attendance') || pathname.startsWith('/leave-request') || pathname.startsWith('/home/kpi')) return 'home';

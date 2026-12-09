@@ -93,5 +93,11 @@ export const ACCESS_GROUPS = {
         allowedUsers: ['Ayustia Putri Handayani'],
         allowedRoles: [ROLES.ADMIN, ROLES.SUPER_ADMIN],
         requireAny: true
+    },
+    // Mentor access group
+    MENTOR_OR_ADMIN: {
+        allowedJabatan: [JABATAN.MENTOR],
+        allowedRoles: [ROLES.ADMIN, ROLES.SUPER_ADMIN],
+        requireAny: true
     }
 };
