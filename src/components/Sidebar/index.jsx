@@ -9,6 +9,7 @@ import {
 import { PiSuitcaseBold } from 'react-icons/pi';
 import { useSidebar } from '@/context/SidebarContext';
 import { AuthContext } from '@/context/AuthContext';
+import { JABATAN } from '@/utils/constants/accessControl';
 
 function Sidebar({ userRole }) {
   const location = useLocation();
