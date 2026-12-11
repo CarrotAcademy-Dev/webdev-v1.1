@@ -92,3 +92,30 @@ export const getStudentReportSchedule = async (mentorCode) => {
     throw error;
   }
 };
+
+/**
+ * Submit Student Report rows to ESO ("Testing SR")
+ * Endpoint: POST ?action=submit-student-report
+ * @param {Array<Object>} items - Array of student report rows
+ * @returns {Promise<Object>} Summary { total, inserted, updated, complete, in_update, new_update }
+ */
+export const submitStudentReport = async (items) => {
+  try {
+    logger.debug('[Mentor API] Submitting Student Report', { count: items?.length || 0 });
+    if (!API_CONFIG.endpoints.mentor) {
+      throw new Error('Endpoint GAS Mentor (VITE_API_MENTOR_ENDPOINT) belum dikonfigurasi.');
+    }
+
+    const response = await mentorService.post(
+      'mentor',
+      'submit-student-report',
+      { items: JSON.stringify(items || []) },
+      { injectUser: false }
+    );
+
+    return response;
+  } catch (error) {
+    logError(error, { context: 'submitStudentReport', service: 'Mentor' });
+    throw error;
+  }
+};

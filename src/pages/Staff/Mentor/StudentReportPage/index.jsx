@@ -15,16 +15,17 @@ import {
   AlertDescription,
   useToast
 } from '@chakra-ui/react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import {
   FiClipboard,
   FiRefreshCw,
   FiCalendar,
   FiUser,
   FiCheckCircle,
-  FiDownload
+  FiDownload,
+  FiSend
 } from 'react-icons/fi';
-import { getStudentReportSchedule } from '@/features/mentor/mentorApiService';
+import { getStudentReportSchedule, submitStudentReport } from '@/features/mentor/mentorApiService';
 import { AuthContext } from '@/context/AuthContext';
 import { ROLES } from '@/utils/constants/accessControl';
 import { StyledStudentReportPage } from './StudentReportPage.styled';
@@ -176,6 +177,47 @@ function MentorStudentReportPage() {
     }).length;
   }, [keyedItems, drafts]);
 
+  const submitMutation = useMutation({
+    mutationFn: (payloadItems) => submitStudentReport(payloadItems),
+    onSuccess: (res) => {
+      const summary = res || {};
+      toast({
+        title: 'Submit ke ESO Berhasil',
+        description: `Total ${summary.total ?? keyedItems.length} siswa diproses (${summary.inserted ?? 0} baru, ${summary.updated ?? 0} diupdate | Lengkap: ${summary.complete ?? 0}, New Update: ${summary.new_update ?? 0}, in Update: ${summary.in_update ?? 0}).`,
+        status: 'success',
+        duration: 6000,
+        isClosable: true
+      });
+    },
+    onError: (err) => {
+      toast({
+        title: 'Gagal Submit ke ESO',
+        description: err?.message || 'Terjadi kendala saat mengirim data ke sheet Testing SR.',
+        status: 'error',
+        duration: 5000,
+        isClosable: true
+      });
+    }
+  });
+
+  const handleSubmitToEso = () => {
+    if (keyedItems.length === 0) return;
+    const payloadItems = keyedItems.map((item) => {
+      const d = drafts[item._rowKey] || EMPTY_REPORT_FIELDS;
+      return {
+        tanggal: item.tanggal,
+        time: item.time,
+        student_name: item.student_name,
+        modul: item.modul,
+        group: item.group,
+        class_type: item.class_type,
+        mentor: item.mentor,
+        ...d
+      };
+    });
+    submitMutation.mutate(payloadItems);
+  };
+
   const handleRefresh = async () => {
     try {
       await refetch();
@@ -290,11 +332,25 @@ function MentorStudentReportPage() {
             onClick={handleExportCsv}
             isDisabled={keyedItems.length === 0}
             colorScheme="green"
+            variant="outline"
             size="sm"
             borderRadius="10px"
             fontWeight="600"
           >
             Export CSV
+          </Button>
+          <Button
+            leftIcon={<FiSend />}
+            onClick={handleSubmitToEso}
+            isLoading={submitMutation.isPending}
+            loadingText="Mengirim..."
+            isDisabled={keyedItems.length === 0 || isUnconfigured}
+            colorScheme="orange"
+            size="sm"
+            borderRadius="10px"
+            fontWeight="700"
+          >
+            Submit ke ESO
           </Button>
         </Flex>
       </div>
